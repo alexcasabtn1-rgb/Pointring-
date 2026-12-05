@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obfuscador Pointring++</title>
+
+<meta name="description" content="Misturando tudo para criar o melhor obfuscador. Conheça o Pointring++, o obfuscador de Luau para Roblox." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Obfuscador Pointring++" />
+<meta property="og:description" content="Misturando tudo para criar o melhor obfuscador." />
+<meta property="og:url" content="https://alexcasabtn1-web.github.io/Pointring-/" />
+<meta name="theme-color" content="#7c3aed" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Obfuscador Pointring++" />
+<meta name="twitter:description" content="Misturando tudo para criar o melhor obfuscador." />
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #080b19, #17102d, #090d20);
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #a78bfa;
+    text-shadow: 0 0 20px #7c3aed66;
+}
+
+header p {
+    color: #aaa8bd;
+    margin-top: 10px;
+}
+
+.panel {
+    padding: 22px;
+    border: 1px solid #373052;
+    border-radius: 15px;
+    background: #151426;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.section-title {
+    margin-bottom: 10px;
+    color: #c4b5fd;
+    font-size: 16px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    resize: vertical;
+    padding: 15px;
+    color: #eee;
+    background: #090a16;
+    border: 1px solid #39344f;
+    border-radius: 10px;
+    outline: none;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px #7c3aed33;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+button {
+    flex: 1;
+    min-width: 150px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: #6d45c7;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #895be8;
+    transform: translateY(-2px);
+}
+
+button.secondary {
+    background: #343047;
+}
+
+button.secondary:hover {
+    background: #4a4267;
+}
+
+button.copy {
+    background: #246c59;
+}
+
+button.copy:hover {
+    background: #318b70;
+}
+
+.status {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #a78bfa;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.card {
+    padding: 18px;
+    border: 1px solid #373052;
+    border-radius: 12px;
+    background: #171529;
+}
+
+.card h3 {
+    margin-bottom: 9px;
+    color: #c4b5fd;
+}
+
+.card p {
+    color: #aaa8bd;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #77738c;
+    font-size: 12px;
+}
+
+@media(max-width: 550px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Pointring++</h1>
+    <p>Obfuscador de Luau para Roblox</p>
+</header>
+
+<div class="panel">
+
+    <h3 class="section-title">Código original</h3>
+
+    <textarea id="input" spellcheck="false"
+        placeholder="Cole seu código Luau aqui..."></textarea>
+
+    <div class="buttons">
+        <button onclick="gerarLuau()">Obfuscar Luau</button>
+        <button class="secondary" onclick="gerarApenasPontos()">Gerar apenas pontos</button>
+    </div>
+
+    <h3 class="section-title">Resultado</h3>
+
+    <textarea id="output" spellcheck="false"
+        placeholder="O código obfuscado aparecerá aqui..."></textarea>
+
+    <div class="buttons">
+        <button class="copy" onclick="copiarSaida()">Copiar resultado</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>👀 Curiosidade</h3>
+        <p>A obfuscação em si, são duas linguas que eu mesmo inventei, então juntando as duas eu fiz isso.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚠️ Avisinho</h3>
+        <p>Revisando que o codigo foi espesificamente para executores como Madium, Delta, executores exploiters.</p>
+    </div>
+
+    <div class="card">
+        <h3>🧩 Fragmentação</h3>
+        <p>Alfabeto e pontos picotados em linha única com variáveis falsas e iscas visuais.</p>
+    </div>
+
+</div>
+
+<footer>
+    Pointring++ — Misturando tudo para criar o melhor obfuscador.
+</footer>
+
+</div>
+
+<script>
+
+// ============================================================
+// POINTRING++
+// ============================================================
+
+// Alfabeto original
+const alfabeto =
+"aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ0123456789áÁàÀâÂãÃéÉêÊíÍóÓôÔõÕúÚçÇ´[]~{},.:;/?°-+=§\\|!@#$%&*()\"'_<>^ ";
+
+// Índice do zero no alfabeto
+const zeroIndex = [...alfabeto].indexOf("0") + 1;
+
+// ============================================================
+// ELEMENTOS
+// ============================================================
+
+const inputBox = document.getElementById("input");
+const outputBox = document.getElementById("output");
+const statusBox = document.getElementById("status");
+
+// ============================================================
+// NOMES ALEATÓRIOS
+// ============================================================
+
+function nomeAleatorio() {
+    const chars =
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    let nome = "_";
+
+    for (let i = 0; i < 12; i++) {
+        nome += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    return nome;
+}
+
+// ============================================================
+// ESCAPAR STRINGS LUA
+// ============================================================
+
+function escaparLuaString(str) {
+    return str
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, "\\n")
+        .replace(/\r/g, "\\r")
+        .replace(/\t/g, "\\t");
+}
+
+// ============================================================
+// FRAGMENTAR STRINGS
+// ============================================================
+
+function fragmentarString(texto, tamanho = 5) {
+    const partes = [];
+
+    for (let i = 0; i < texto.length; i += tamanho) {
+        partes.push(texto.slice(i, i + tamanho));
+    }
+
+    return partes;
+}
+
+function gerarStringLua(texto) {
+    const partes = fragmentarString(texto, 5);
+
+    return partes
+        .map(parte => `"${escaparLuaString(parte)}"`)
+        .join("..");
+}
+
+// ============================================================
+// CONVERTER PARA POINTRING
+// ============================================================
+
+function paraPointring(texto) {
+
+    // CORREÇÃO:
+    // Tabulação vira quatro espaços antes da codificação.
+    texto = texto.replace(/\t/g, "    ");
+
+    // Normaliza finais de linha.
+    texto = texto.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+
+    const mapa = new Map();
+
+    [...alfabeto].forEach((caractere, index) => {
+        mapa.set(caractere, index + 1);
+    });
+
+    const blocos = [];
+
+    for (const ch of texto) {
+
+        // Enter
+        if (ch === "\n") {
+            blocos.push("[]");
+        }
+
+        // Zero
+        else if (ch === "0") {
+            blocos.push("()");
+        }
+
+        // Espaço
+        else if (ch === " ") {
+            blocos.push("{}");
+        }
+
+        // Outros caracteres
+        else {
+            const pos = mapa.get(ch);
+
+            if (!pos) {
+                throw new Error(
+                    `Caractere não suportado pelo alfabeto: ${JSON.stringify(ch)}`
+                );
+            }
+
+            const pontos = ".".repeat(pos);
+
+            blocos.push(
+                pos > 9 ? `(${pontos})` : pontos
+            );
+        }
+    }
+
+    return blocos.join(" ");
+}
+
+// ============================================================
+// FRAGMENTAR POINTRING
+// ============================================================
+
+function fragmentarPointring(payload, porParte = 25) {
+
+    const tokens = payload.split(" ");
+    const partes = [];
+
+    for (let i = 0; i < tokens.length; i += porParte) {
+        partes.push(tokens.slice(i, i + porParte).join(" "));
+    }
+
+    return partes;
+}
+
+// ============================================================
+// LIXO VISUAL
+// ============================================================
+
+function gerarLixo() {
+
+    const variavel = nomeAleatorio();
+    const nome = nomeAleatorio();
+
+    const a = Math.floor(Math.random() * 9000) + 1000;
+    const b = Math.floor(Math.random() * 80) + 10;
+
+    return `local ${variavel}=(${a}*${b})%7;if ${variavel}==-999 then local ${nome}='(....) .. ...' end;`;
+}
+
+// ============================================================
+// GERAR APENAS PONTOS
+// ============================================================
+
+function gerarApenasPontos() {
+
+    try {
+
+        const texto = inputBox.value;
+
+        if (!texto) {
+            statusBox.textContent = "Digite algum código primeiro.";
+            return;
+        }
+
+        const resultado = paraPointring(texto);
+
+        outputBox.value = resultado;
+
+        statusBox.textContent =
+            "Conversão para Pointring++ concluída!";
+
+    } catch (erro) {
+
+        statusBox.textContent = "Erro: " + erro.message;
+
+    }
+}
+
+// ============================================================
+// GERAR LUAU
+// ============================================================
+
+function gerarLuau() {
+
+    try {
+
+        const textoOriginal = inputBox.value;
+
+        if (!textoOriginal.trim()) {
+            statusBox.textContent = "Digite algum código primeiro.";
+            return;
+        }
+
+        // Normalização das tabulações.
+        const texto = textoOriginal.replace(/\t/g, "    ");
+
+        // Codificação
+        const payload = paraPointring(texto);
+
+        // Nomes aleatórios
+        const vAlfabeto = nomeAleatorio();
+        const vPayload = nomeAleatorio();
+        const vMapa = nomeAleatorio();
+        const vIndice = nomeAleatorio();
+        const vCodigo = nomeAleatorio();
+        const vToken = nomeAleatorio();
+        const vNumeros = nomeAleatorio();
+        const vPontos = nomeAleatorio();
+        const vSaida = nomeAleatorio();
+        const vNumero = nomeAleatorio();
+        const vFuncao = nomeAleatorio();
+        const vCaractere = nomeAleatorio();
+
+        // Fragmentar alfabeto e payload
+        const partesAlfabeto = fragmentarString(alfabeto, 6);
+        const partesPayload = fragmentarPointring(payload, 30);
+
+        const expressaoAlfabeto = partesAlfabeto
+            .map(p => `"${escaparLuaString(p)}"`)
+            .join("..");
+
+        const expressaoPayload = partesPayload
+            .map(p => `"${escaparLuaString(p)}"`)
+            .join("..");
+
+        // Código Luau gerado
+        const linhas = [];
+
+        linhas.push("-- Pointring++");
+
+        linhas.push(gerarLixo());
+
+        linhas.push(
+            `local ${vAlfabeto}=${expressaoAlfabeto};`
+        );
+
+        linhas.push(gerarLixo());
+
+        linhas.push(
+            `local ${vPayload}=${expressaoPayload};`
+        );
+
+        linhas.push(
+            `local ${vMapa}={};local ${vIndice}=0;`
+        );
+
+        linhas.push(
+            `for _,${vCaractere} in utf8.codes(${vAlfabeto}) do ${vIndice}+=1;${vMapa}[${vIndice}]=utf8.char(${vCaractere}) end;`
+        );
+
+        linhas.push(gerarLixo());
+
+        linhas.push(
+            `local ${vNumeros}={};`
+        );
+
+        linhas.push(
+            `for ${vToken} in ${vPayload}:gmatch('%S+') do `
+            + `if ${vToken}=='[]' then `
+            + `table.insert(${vNumeros},-1) `
+            + `elseif ${vToken}=='{}' then `
+            + `table.insert(${vNumeros},-2) `
+            + `elseif ${vToken}=='()' then `
+            + `table.insert(${vNumeros},${zeroIndex}) `
+            + `else `
+            + `local ${vPontos}=${vToken}:gsub('[%(%)]','');`
+            + `table.insert(${vNumeros},#${vPontos}) `
+            + `end end;`
+        );
+
+        linhas.push(gerarLixo());
+
+        linhas.push(
+            `local ${vSaida}={};`
+        );
+
+        linhas.push(
+            `for _,${vNumero} in ipairs(${vNumeros}) do `
+            + `if ${vNumero}==-1 then `
+            + `table.insert(${vSaida},'\\n') `
+            + `elseif ${vNumero}==-2 then `
+            + `table.insert(${vSaida},' ') `
+            + `elseif ${vNumero}>0 and ${vMapa}[${vNumero}] then `
+            + `table.insert(${vSaida},${vMapa}[${vNumero}]) `
+            + `end end;`
+        );
+
+        linhas.push(gerarLixo());
+
+        linhas.push(
+            `local ${vFuncao}=loadstring(table.concat(${vSaida}));`
+            + `if ${vFuncao} then ${vFuncao}() end;`
+        );
+
+        const final = linhas.join("\n");
+
+        // Mantém a saída em uma linha.
+        // Não usa replace(/\s+/g), pois isso poderia alterar strings.
+        outputBox.value = final.replace(/\r?\n/g, " ").trim();
+
+        statusBox.textContent =
+            "Obfuscação concluída com sucesso!";
+
+    } catch (erro) {
+
+        outputBox.value = "";
+
+        statusBox.textContent =
+            "Erro: " + erro.message;
+
+        console.error(erro);
+
+    }
+
+}
+
+// ============================================================
+// COPIAR RESULTADO
+// ============================================================
+
+async function copiarSaida() {
+
+    if (!outputBox.value) {
+        statusBox.textContent = "Não existe resultado para copiar.";
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(outputBox.value);
+
+        statusBox.textContent = "Resultado copiado!";
+
+    } catch (erro) {
+
+        outputBox.select();
+        document.execCommand("copy");
+
+        statusBox.textContent = "Resultado copiado!";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
